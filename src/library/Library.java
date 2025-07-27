@@ -1,5 +1,6 @@
 package library;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class Library {
 
     // Find a book by title
     public Book findBook(String title) {
-        for (Book book: books) {
+        for (Book book : books) {
             if (book.getTitle().equalsIgnoreCase(title)) {
                 return book;
             }
@@ -46,11 +47,9 @@ public class Library {
 
         if (member == null) {
             System.out.println("Member with ID " + memberId + " not found.");
-        }
-        else if (book == null) {
+        } else if (book == null) {
             System.out.println("Book \"" + bookTitle + "\" not found.");
-        }
-        else {
+        } else {
             member.borrowBook(book);
 
         }
@@ -83,6 +82,53 @@ public class Library {
         System.out.println("=== Member List ===");
         for (Member member : members) {
             System.out.println("- " + member.getName() + " (ID: " + member.getMemberId() + ")");
+        }
+    }
+
+    // save books to file
+    public void saveBooksToFile(String filename) {
+
+            File file = new File(filename);
+            File parent = file.getParentFile();
+
+            if (parent != null && !parent.exists()) {
+                parent.mkdirs();  // creates parent folder here if needed
+            }
+
+        // write the books
+        try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
+            for (Book book : books) {
+                writer.println(book.getTitle() + "," + book.getAuthor() + "," + book.getAvailable());
+            }
+            System.out.println("Books saved to " + filename);
+        } catch (IOException e) {
+            System.out.println("Error saving books: " + e.getMessage());
+
+        }
+
+
+    }
+
+
+    // load books from a file
+    public void loadBooksFromFile(String filename) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts.length == 4) {
+                    String title = parts[0];
+                    String author = parts[1];
+                    String isbn = parts[2];
+                    boolean isAvailable = Boolean.parseBoolean(parts[3]);
+                    Book book = new Book(title, author, isbn);
+                    if (!isAvailable) book.borrow(); // mark as borrowed
+                    books.add(book);
+                }
+            }
+            System.out.println("Books loaded from " + filename);
+        } catch (IOException e) {
+            System.out.println("Error loading books: " + e.getMessage());
         }
     }
 

@@ -14,6 +14,9 @@ public class Main {
 
         Library library = new Library();
 
+        // Load books when app starts
+        library.loadBooksFromFile("books.txt");
+
         while (true) {
             System.out.println("\n=== Library Menu ===");
             System.out.println("1. Add Book");
@@ -57,11 +60,16 @@ public class Main {
                     library.returnBook(returner, returnTitle);
                     break;
                 case 5:
+                    // Save books when app ends
+                    library.saveBooksToFile("data/books.txt");
                     System.out.println("Goodbye!");
                     return; // exit the program
                 default:
                     System.out.println("Invalid choice!");
             }
         }
+
+
+
     }
 }
