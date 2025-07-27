@@ -1,15 +1,76 @@
 package app;
 
-import library.Book;
-import library.Member;
-import library.Library;
+import library.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+ class Test {
+
+     public static User login(List<User> users, Scanner scanner) {
+
+
+         System.out.print("Username: ");
+         String username = scanner.nextLine();
+
+         System.out.print("Password: ");
+         String password = scanner.nextLine();
+
+         for (User user : users) {
+             if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                 System.out.println("Login successful as " + user.getRole());
+                 return user;
+             }
+         }
+
+         System.out.println("Invalid credentials.");
+         return null;
+     }
+ }
+
+
+     //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
+     public class Main {
+         public static void main(String[] args) {
+             Scanner scanner = new Scanner(System.in);
+
+
+             List<User> users = new ArrayList<>();
+
+             // dummy hardcoded for testing
+             users.add(new Admin("Alice", "admin1", "pass123"));
+             users.add(new MemberUser("Bob", "bob88", "bobpass"));
+             users.add(new MemberUser("Charlie", "charlie", "charlie123"));
+             int count = 0;
+
+             User loggedInUser = null;
+             while(loggedInUser == null) {
+                 loggedInUser = Test.login(users,scanner);
+                 count++;
+                 if (count==3) {
+                     System.out.println("Too much trial");
+                     break;
+                 }
+             }
+
+             // Role-based menu
+             if (loggedInUser.getRole().equals("admin")) {
+                 System.out.println("Welcome Admin " + loggedInUser.getName());
+                 // show admin menu like add/remove book
+             } else if (loggedInUser.getRole().equals("member")) {
+                 System.out.println("Welcome Member " + loggedInUser.getName());
+                 // show member menu like borrow/return book
+             }
+
+         }
+
+
+     }
+
+
+        /*
         Scanner scanner = new Scanner(System.in);
 
         Library library = new Library();
@@ -73,3 +134,5 @@ public class Main {
 
     }
 }
+
+         */
