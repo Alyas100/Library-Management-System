@@ -5,10 +5,11 @@ public abstract class User {
     protected String username;
     protected String password;
 
-    public User(String name, String password, String username) {
+    public User(String name, String username, String password) {
         this.name = name;
-        this.password = password;
         this.username = username;
+        this.password = password;
+
     }
 
     public String getName() {
