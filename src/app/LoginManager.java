@@ -1,7 +1,8 @@
 package app;
 
-import library.MemberUser;
-import library.User;
+import lib.Admin;
+import lib.MemberUser;
+import lib.User;
 
 import java.util.ArrayList;
 
@@ -13,8 +14,10 @@ public class LoginManager{
         users = new ArrayList<>();
 
         // add dummy users
-        users.add(new MemberUser("Alice", "alice123", "pass123"));
+        users.add(new MemberUser("Alice", "a", "b"));
         users.add(new MemberUser("Bob", "bob321", "qwerty"));
+        users.add(new Admin("AdminUser", "admin", "admin123"));
+
     }
 
 

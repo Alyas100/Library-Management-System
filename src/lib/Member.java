@@ -1,4 +1,4 @@
-package library;
+package lib;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,8 +41,9 @@ public class Member {
         return borrowedBooks;
     }
 
+    /*
     public void borrowBook(Book book) {
-        if (book.getAvailable()) {
+        if (book.isAvailable()) {
             borrowedBooks.add(book);
             book.borrow(); // mark book as unavailable
             System.out.println(name + " borrowed \"" + book.getTitle() + "\".");
@@ -52,6 +53,9 @@ public class Member {
 
         }
     }
+
+    */
+
 
     public void returnBook(Book book) {
         if (borrowedBooks.contains(book)) {

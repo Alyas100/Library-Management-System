@@ -1,4 +1,4 @@
-package library;
+package lib;
 
 public class MemberUser extends User{
     public MemberUser(String name, String username, String password) {

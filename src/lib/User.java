@@ -1,4 +1,4 @@
-package library;
+package lib;
 
 public abstract class User {
     protected String name;
@@ -13,7 +13,7 @@ public abstract class User {
     }
 
     public String getName() {
-        return password;
+        return name;
     }
 
     public String getPassword() {
